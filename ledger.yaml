@@ -4,4 +4,4 @@
 app_name: "Poke House Inventory"
 package_id: com.robertyi.pokehouse
 adb_device: 57041FDCH002VN
-skip_icons: true
+icon: assets/icon.png
