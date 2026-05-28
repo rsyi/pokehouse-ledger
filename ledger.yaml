@@ -1,0 +1,7 @@
+# Branding config for the Poke House Inventory build of the Ledger app.
+# Applied at build time by `dart run ~/repos/ledger/tool/brand.dart \
+#   --config ~/repos/pokehouse-ledger/ledger.yaml`.
+app_name: "Poke House Inventory"
+package_id: com.robertyi.pokehouse
+adb_device: 57041FDCH002VN
+skip_icons: true

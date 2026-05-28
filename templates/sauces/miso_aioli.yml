@@ -1,0 +1,9 @@
+name: Miso Aioli
+view: sauces
+description: Standard miso aioli batch — adjust qtys to taste, then log each ingredient
+variables:
+  - { name: batch_size, label: "Batch size (gal)", type: number, default: 2 }
+entries:
+  - { sauce: Miso Aioli, batch_qty: "{{ batch_size }}", batch_unit: gal, ingredient: "Mayonnaise (4 x 1 gallon jugs)", ingredient_qty: "{{ batch_size * 0.8 }}", ingredient_unit: gal }
+  - { sauce: Miso Aioli, batch_qty: "{{ batch_size }}", batch_unit: gal, ingredient: "Miso Paste (4 x 6.6lb bags)", ingredient_qty: "{{ batch_size * 1.5 }}", ingredient_unit: lb }
+  - { sauce: Miso Aioli, batch_qty: "{{ batch_size }}", batch_unit: gal, ingredient: "Sesame Oil 20kgs", ingredient_qty: "{{ batch_size * 0.05 }}", ingredient_unit: gal }

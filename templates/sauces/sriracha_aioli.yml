@@ -1,0 +1,8 @@
+name: Sriracha Aioli
+view: sauces
+description: Standard sriracha aioli batch — adjust qtys to taste, then log each ingredient
+variables:
+  - { name: batch_size, label: "Batch size (gal)", type: number, default: 2 }
+entries:
+  - { sauce: Sriracha Aioli, batch_qty: "{{ batch_size }}", batch_unit: gal, ingredient: "Mayonnaise (4 x 1 gallon jugs)", ingredient_qty: "{{ batch_size * 0.85 }}", ingredient_unit: gal }
+  - { sauce: Sriracha Aioli, batch_qty: "{{ batch_size }}", batch_unit: gal, ingredient: "PH Sriracha Hot Sauce (4 x 1 Gallon)", ingredient_qty: "{{ batch_size * 0.15 }}", ingredient_unit: gal }
