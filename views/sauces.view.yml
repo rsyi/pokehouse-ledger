@@ -2,7 +2,6 @@ name: sauces
 description: Sauce production log — one row per ingredient pulled per batch
 datasource: gsheets
 table: sauces
-date_field: date
 
 entities:
   - name: sauce_pull
@@ -10,149 +9,19 @@ entities:
     key: id
 
 dimensions:
-  - name: id
-    type: string
-    expr: id
-    input:
-      editable: false
-
-  - name: date
-    type: date
-    expr: "Date"
-    description: Day the batch was produced
-    input:
-      widget: date
-      default: today
-      required: true
-
-  - name: sauce
-    type: string
-    expr: "Sauce"
-    description: Which sauce was produced (groups rows of the same batch with date)
-    input:
-      widget: autocomplete
-      required: true
-      placeholder: e.g. Sriracha Aioli
-    samples:
-      - Sriracha Aioli
-      - Miso Aioli
-      - Garlic-Oyster Sauce
-      - House Chili
-      - Miso Chicken Marinade
-      - Shoyu Chicken Marinade
-      - Poke House Ponzu
-      - PH Sweet Unagi Sauce
-      - Kewpie Mayo
-
-  - name: batch_qty
-    type: number
-    expr: "Batch Output Qty"
-    description: How much sauce was produced in this batch (repeats on every ingredient row of the batch)
-    input:
-      widget: number
-      required: true
-      min: 0
-
-  - name: batch_unit
-    type: string
-    expr: "Batch Output Unit"
-    input:
-      widget: dropdown
-      required: true
-      options: [gal, qt, L, ml, oz]
-      default: gal
-
-  - name: ingredient
-    type: string
-    expr: "Ingredient"
-    description: One ingredient consumed (add another row for the next ingredient)
-    input:
-      widget: autocomplete
-      required: true
-      placeholder: e.g. PH Sriracha Hot Sauce
-    # Autocomplete suggestions drawn from the inventory's food-grade items
-    # (Sauces, Food Product, Produce, Seafood). Free-form entry still works.
-    samples:
-      # Sauces
-      - PH Sriracha Hot Sauce (4 x 1 Gallon)
-      - PH Sweet Unagi Sauce (4 x 1 gal)
-      - PH Soy Sauce 18L
-      - Poke House Ponzu (18L)
-      - Sesame Oil 20kgs
-      - Miso Aioli (1 Gal)
-      - Sriracha Aioli (1 Gal)
-      - Garlic-Oyster Sauce (1 Gal)
-      - House Chili (1 Gal)
-      - Miso Chicken Marinade (1 Gal)
-      - Shoyu Chicken Marinade (1 Gal)
-      - Kewpie Mayo (4gal / box)
-      # Food Product
-      - Mayonnaise (4 x 1 gallon jugs)
-      - Miso Paste (4 x 6.6lb bags)
-      - Red Miso (Ingredient)
-      - PH Sushi Vinegar (18L)
-      - Sesame Seed 10kgs
-      - Almonds, Sliced 25lbs
-      - Almonds, Small Retail TORN & GLASSER
-      - Fried Onions (10kg)
-      - Furikake (30 x 300g bags)
-      - Sushi Ginger (10 x 1kg bags)
-      - Nori Strips (20 x 100g bags)
-      - Ogo Seaweed (10 x 1kg bags)
-      - Hijiki (Case) (10kg bag)
-      - Wakame Seaweed (Case) (12 x 1lb bags)
-      - Seaweed Salad
-      - Onigiri Wrap
-      - Handroll Wrap, Seaweed (10pk)
-      - Panko (10lb bag)
-      - Soy Sauce PACKETS
-      - Spam (8 x 12oz cans)
-      - Sweet Corn (Poke House) (6 cans)
-      - Togarashi (Case) (10 x 500g bags)
-      - Wasabi Packets, (2.5g x 1,000)
-      # Produce
-      - Avocado (Case)
-      - Green Onions (Case)
-      - Jalapeño (10lb Case)
-      - Mango
-      - Mixed Greens, Lettuce
-      - Pineapple 6ct
-      - Purple/Red Cabbage 40lb case
-      # Seafood
-      - Tuna Loin
-
-  - name: ingredient_qty
-    type: number
-    expr: "Qty"
-    description: How much of this ingredient was used
-    input:
-      widget: number
-      required: true
-      min: 0
-
-  - name: ingredient_unit
-    type: string
-    expr: "Unit"
-    input:
-      widget: dropdown
-      required: true
-      options: [gal, qt, L, ml, oz, lb, kg, g, ea, case]
-      default: gal
-
-  - name: notes
-    type: string
-    expr: "Notes"
-    input:
-      widget: longtext
-
-list_display:
-  title: sauce
-  subtitle: "${ingredient_qty}${ingredient_unit} ${ingredient}"
+  - { name: id,              type: string, expr: id, description: Per-row UUID }
+  - { name: batch_id,        type: string, expr: batch_id, description: Shared UUID across every ingredient row of one batch. Lets the timeline group N rows as one logical entry and lets edit/delete operate on the whole batch. }
+  - { name: date,            type: date,   expr: "Date", description: Day the batch was produced }
+  - { name: sauce,           type: string, expr: "Sauce", description: Which sauce was produced }
+  - { name: batch_qty,       type: number, expr: "Batch Output Qty", description: How much sauce was produced in this batch (repeats on every ingredient row) }
+  - { name: batch_unit,      type: string, expr: "Batch Output Unit" }
+  - { name: ingredient,      type: string, expr: "Ingredient", description: One ingredient consumed }
+  - { name: ingredient_qty,  type: number, expr: "Qty", description: How much of this ingredient was used }
+  - { name: ingredient_unit, type: string, expr: "Unit" }
+  - { name: start_time,      type: string, expr: "Start Time", description: Wall-clock when the batch was started }
+  - { name: end_time,        type: string, expr: "End Time",   description: Wall-clock when the batch was finished — blank while in-progress }
+  - { name: notes,           type: string, expr: "Notes" }
 
 measures:
-  - name: ingredient_pulls
-    type: count
-  - name: total_qty
-    type: sum
-    expr: "Qty"
-    description: Total ingredient quantity pulled (group by ingredient for usage analytics)
+  - { name: ingredient_pulls, type: count }
+  - { name: total_qty, type: sum, expr: "Qty", description: Total ingredient quantity pulled (group by ingredient for usage analytics) }

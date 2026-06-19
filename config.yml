@@ -1,0 +1,18 @@
+# Poke House runtime config — baked at build time into assets/config.yaml
+# by `dart run ~/repos/airledger/tool/brand.dart \
+#   --config ~/repos/pokehouse-ledger/ledger.yaml`.
+#
+# This build targets non-technical employees logging sauces on a fleet of
+# devices. Single tracker, no chat, no GitHub sync, no post-log LLM.
+
+# The fitness/personal sheet for now — the `sauces` tab lives on the same
+# spreadsheet. Replace with a pokehouse-owned sheet id when ready.
+spreadsheet_id: 1C1rSudguUv00gYsb7i82XV6OM1V2KSZ4BGwMliwKDG4
+
+# Multi-tracker home: the operator picks an operation (sauce_batches,
+# shipments, inventory_counts, ...). Each is a separate tracker with its
+# own form. The kiosk_view flag is intentionally omitted.
+
+# No LLM behavior in this build. Belt-and-suspenders with the absence of
+# a `models:` block — both off independently.
+disable_post_log: true
